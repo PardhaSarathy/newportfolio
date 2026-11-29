@@ -289,7 +289,7 @@ export default function ContactPage() {
         <p className="text-sm text-text-muted">Or find me here</p>
         <div className="flex gap-4">
           <a
-            href="https://www.linkedin.com/in/pardhasaradhireddy"
+            href="https://www.linkedin.com/in/pardhasaradhi-reddy-karnati"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn Profile"

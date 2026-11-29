@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ProjectLogo } from "@/components/ProjectLogo";
+import { storeMarkFor } from "@/components/StoreMarks";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -93,10 +95,22 @@ export default async function ProjectPage({
         <div
           className={cn(
             "case-hero-icon w-20 h-20 rounded-3xl flex items-center justify-center",
-            accent.tile,
+            // App-icon artwork carries its own background and rounded
+            // corners, so the accent tile behind it would only show as a
+            // second square peeking out at the edges.
+            project.logo && !project.logo.padded
+              ? "overflow-hidden"
+              : accent.tile,
           )}
         >
-          <project.icon size={38} strokeWidth={1.5} aria-hidden />
+          {project.logo ? (
+            <ProjectLogo
+              logo={project.logo}
+              size={project.logo.padded ? 46 : 80}
+            />
+          ) : (
+            <project.icon size={38} strokeWidth={1.5} aria-hidden />
+          )}
         </div>
         <span className="px-4 py-1.5 rounded-full bg-bg-card/70 backdrop-blur-md border border-hairline text-xs font-bold text-text-secondary">
           {STATUS_LABEL[project.status]}
@@ -129,19 +143,32 @@ export default async function ProjectPage({
         </div>
         {project.proof?.length ? (
           <div className="flex flex-wrap gap-3 justify-center pt-2">
-            {project.proof.map((link) => (
+            {/* First link is the primary destination; any further proof
+                (app store listings) sits beside it as secondary, so three
+                buttons don't compete at equal weight. */}
+            {project.proof.map((link, index) => (
               <a
                 key={link.url}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-main text-white dark:text-[#052018] px-6 py-3 text-sm font-bold shadow-md shadow-brand-main/20 hover:bg-brand-main/90 transition-colors"
+                className={
+                  index === 0
+                    ? "inline-flex items-center gap-2 rounded-full bg-brand-main text-white dark:text-[#052018] px-6 py-3 text-sm font-bold shadow-md shadow-brand-main/20 hover:bg-brand-main/90 transition-colors"
+                    : "inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-card/60 text-text-primary px-5 py-3 text-sm font-bold hover:bg-surface-sunken hover:border-brand-main/40 transition-colors"
+                }
               >
+                {storeMarkFor(link.url)}
                 {link.label}
                 <ArrowUpRight size={16} aria-hidden />
               </a>
             ))}
           </div>
+        ) : null}
+        {project.proofUpcoming ? (
+          <p className="text-sm text-text-muted text-center pt-1">
+            {project.proofUpcoming}
+          </p>
         ) : null}
       </header>
 
@@ -382,7 +409,11 @@ export default async function ProjectPage({
       <div className="text-center space-y-3 px-2">
         <p className="text-sm text-text-muted leading-relaxed">
           {project.proof?.length
-            ? "Explore the live project using the link above."
+            ? project.proofUpcoming
+              ? "Explore the live project using the link above; app store listings follow shortly."
+              : project.proof.length > 1
+                ? "Explore the live project using the links above."
+                : "Explore the live project using the link above."
             : project.status === "case-study-only"
               ? "Client work: a public demo is not available on this page."
               : "A public demo link is not available yet."}

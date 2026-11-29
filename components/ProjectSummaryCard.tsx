@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectLogo } from "@/components/ProjectLogo";
 import { ArrowUpRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { STATUS_LABEL, LAYER_LABEL, type Project } from "@/lib/projects";
@@ -52,6 +53,12 @@ export function ProjectSummaryCard({
     ].slice(0, 3);
   const displayTags = tags.length ? tags : project.layers.map((layer) => LAYER_LABEL[layer]);
   const metric = project.metrics?.[0];
+  // A public store listing is the hardest proof this card can carry, so it
+  // shows on the card rather than only behind a click. Not a link: the whole
+  // card is already one anchor and nesting another would break it.
+  const storeLabels = (project.proof ?? [])
+    .map((link) => link.label)
+    .filter((label) => label === "App Store" || label === "Google Play");
 
   return (
     <Card
@@ -71,10 +78,20 @@ export function ProjectSummaryCard({
           <div className="flex items-start justify-between gap-3">
             <span
               className={cn(
-                "w-8 h-8 flex shrink-0 items-center justify-center text-text-muted",
+                "w-9 h-9 flex shrink-0 items-center justify-center text-text-muted",
+                project.logo &&
+                  !project.logo.padded &&
+                  "rounded-[0.6rem] overflow-hidden",
               )}
             >
-              <project.icon size={22} strokeWidth={1.5} aria-hidden />
+              {project.logo ? (
+                <ProjectLogo
+                  logo={project.logo}
+                  size={project.logo.padded ? 24 : 36}
+                />
+              ) : (
+                <project.icon size={22} strokeWidth={1.5} aria-hidden />
+              )}
             </span>
             <span
               className={cn(
@@ -125,6 +142,11 @@ export function ProjectSummaryCard({
               </span>
             </p>
           ) : null}
+          {storeLabels.length > 0 && (
+            <p className="text-[13px] font-semibold text-brand-main mb-4">
+              On the {storeLabels.join(" and ")}
+            </p>
+          )}
           {displayTags.length > 0 && (
             <ul
               aria-label={tags.length ? "Selected technologies" : "Engineering layers"}

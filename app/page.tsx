@@ -28,16 +28,6 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="home-hero flex flex-col items-center text-center gap-8">
-        {/* Availability Badge */}
-        <div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-bg-card/70 dark:bg-white/5 rounded-full text-text-primary font-semibold text-xs border border-hairline">
-            <span className="flex h-2 w-2 relative">
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-main"></span>
-            </span>
-            Available for new projects
-          </div>
-        </div>
-
         {/* Introduction */}
         <div className="home-introduction flex flex-col gap-6 max-w-4xl mx-auto">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-text-primary leading-[1.1] tracking-tighter">
@@ -81,7 +71,7 @@ export default function Home() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/pardhasaradhireddy/"
+                href="https://www.linkedin.com/in/pardhasaradhi-reddy-karnati"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 text-text-secondary hover:text-brand-main transition-colors rounded-full hover:bg-brand-main/10"

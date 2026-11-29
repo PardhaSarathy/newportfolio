@@ -140,8 +140,24 @@ export interface Project {
   metrics?: { label: string; value: string }[];
   broke?: string;
   proof?: ProjectLink[];
-  /** Planned evidence, where none is publishable yet. */
+  /**
+   * Internal planning note only: NOT rendered anywhere on the site.
+   * Use `proofUpcoming` for a line that should actually appear.
+   */
   proofNote?: string;
+  /**
+   * Proof that is confirmed but not linkable yet, shown under the proof row.
+   * Keep it short and replace it with a real `proof` link once it lands.
+   */
+  proofUpcoming?: string;
+  /**
+   * The product's real brand mark, served from /public. Replaces the generic
+   * lucide icon on the case study and card for projects that actually ship
+   * under a logo. `padded` is for a bare mark on transparency, which needs
+   * the surface tile behind it; app-icon artwork that already carries its
+   * own rounded background renders full-bleed instead.
+   */
+  logo?: { src: string; padded?: boolean };
   role?: string;
   timeframe?: string;
   /** Confidentiality or open-decision note. Never rendered publicly. */
@@ -300,6 +316,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "drswift-diagnostics",
+    logo: { src: "/assets/logos/drswift.svg", padded: true },
     title: "Dr.Swift Diagnostics",
     hook:
       "Every surface of a live diagnostics platform, built solo from scratch: patient " +
@@ -393,6 +410,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "mr-sales",
+    logo: { src: "/assets/logos/mr-sales.svg" },
     title: "Mr. Sales",
     hook: "A pharma field-force platform connecting offline field work, office approvals, and platform operations: with a Flutter app, company console, ops console, and product website.",
     status: "live",
@@ -497,7 +515,17 @@ export const PROJECTS: Project[] = [
     challenge:
       "Field work has to continue through patchy connectivity without creating duplicate records when a request is retried. The app separates screens from repository implementations and adds a durable outbox around offline writes. The server enforces organization scope, employee visibility, and visit rules as well as the app. Role-based consoles keep field, company, and platform operations separate while sharing the same backend and authorization rules.",
     role: "Solo: product design, schema, mobile app, consoles, and website",
-    proof: [{ label: "mrsales.in", url: "https://mrsales.in" }],
+    proof: [
+      { label: "mrsales.in", url: "https://mrsales.in" },
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/in/app/mr-sales-field-force/id6825701263",
+      },
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=in.mrsales.field",
+      },
+    ],
     icon: Briefcase,
     featured: true,
     featuredOrder: 1,
@@ -505,6 +533,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "mr-rider",
+    logo: { src: "/assets/logos/mr-rider.png" },
     title: "Mr. Rider",
     hook: "A field-rider operations platform that connects on-duty GPS journeys, visits, tasks, and travel-expense review across mobile apps and company dashboards.",
     status: "live",
@@ -616,6 +645,7 @@ export const PROJECTS: Project[] = [
       "A phone's live distance estimate cannot be treated as a verified travel-expense record. Tracking, distance measurement, and approval are separate concerns: the phone reports observations, the server measures, and uncertain GPS gaps or provisional estimates go to review. Learned route history is bounded by road-distance checks, while an engine version is recorded for measured days so later rule changes do not silently rewrite locked records. Tracking also has to respect duty boundaries and continue through intermittent connectivity.",
     role: "Product engineering: mobile, dashboards, backend, and website",
     proof: [{ label: "mrrider.in", url: "https://mrrider.in" }],
+    proofUpcoming: "Coming to the App Store and Google Play.",
     icon: Bike,
     featured: true,
     featuredOrder: 3,
@@ -623,6 +653,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "cleocure",
+    logo: { src: "/assets/logos/cleocure.svg" },
     title: "CleoCure",
     hook: "A live customer web platform for CleoCure Life Sciences, built end to end with React, Vite, and Cloudflare.",
     status: "live",
