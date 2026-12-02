@@ -79,15 +79,6 @@ export default function CertificationsPage() {
           <p className="text-base md:text-lg text-text-secondary leading-relaxed">
             Education, credentials, and continuous learning.
           </p>
-          <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-brand-main/10 border border-brand-main/25 rounded-full text-text-primary text-xs sm:text-sm">
-            <span
-              className="h-2 w-2 rounded-full bg-brand-main shrink-0"
-              aria-hidden
-            />
-            <span>
-              Currently learning: <strong>Advanced RAG architectures</strong>
-            </span>
-          </div>
         </header>
 
         <section aria-labelledby="education-heading" className="space-y-5">
