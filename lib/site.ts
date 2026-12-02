@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PROFILE } from "@/lib/profile";
 
 export const SITE_URL = "https://pardhukarnati.vercel.app";
-export const RESUME_URL = "/assets/Pardhasaradhi_Karnati_ResumeM.pdf";
+export const RESUME_URL = "/assets/resume.pdf";
 export const SITE_NAME = `Pardhu | ${PROFILE.role}`;
 export const SITE_DESCRIPTION =
   "Pardhu Karnati is a Software Engineer building full-stack web platforms, Flutter mobile apps, and applied AI systems from design to production.";

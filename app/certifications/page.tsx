@@ -43,12 +43,6 @@ const CERTIFICATES: Certificate[] = [
     },
     accent: "bg-accent-model/10 text-accent-model ring-1 ring-accent-model/20",
   },
-  {
-    title: "Python Gold",
-    issuer: "HackerRank",
-    accent:
-      "bg-accent-serving/10 text-accent-serving ring-1 ring-accent-serving/20",
-  },
 ];
 
 const MATHWORKS_MODULES = [
@@ -174,30 +168,32 @@ export default function CertificationsPage() {
               </Card>
             ))}
           </div>
-          <div className="flex flex-wrap gap-5">
-            {otherCredentials.map((cert) => (
-              <Card
-                key={cert.title}
-                hoverEffect={false}
-                className="flex w-full sm:w-auto items-center gap-4 border border-hairline p-5 sm:pr-12"
-              >
-                <span
-                  className={cn(
-                    "w-11 h-11 rounded-xl shrink-0 flex items-center justify-center",
-                    cert.accent,
-                  )}
+          {otherCredentials.length > 0 && (
+            <div className="flex flex-wrap gap-5">
+              {otherCredentials.map((cert) => (
+                <Card
+                  key={cert.title}
+                  hoverEffect={false}
+                  className="flex w-full sm:w-auto items-center gap-4 border border-hairline p-5 sm:pr-12"
                 >
-                  <Award size={23} aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-bold text-text-primary">{cert.title}</h3>
-                  <p className="text-xs text-text-secondary mt-1">
-                    {cert.issuer}
-                  </p>
-                </div>
-              </Card>
-            ))}
-          </div>
+                  <span
+                    className={cn(
+                      "w-11 h-11 rounded-xl shrink-0 flex items-center justify-center",
+                      cert.accent,
+                    )}
+                  >
+                    <Award size={23} aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-text-primary">{cert.title}</h3>
+                    <p className="text-xs text-text-secondary mt-1">
+                      {cert.issuer}
+                    </p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )}
         </section>
 
         <section
