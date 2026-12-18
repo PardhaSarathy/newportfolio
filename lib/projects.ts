@@ -644,8 +644,16 @@ export const PROJECTS: Project[] = [
     challenge:
       "A phone's live distance estimate cannot be treated as a verified travel-expense record. Tracking, distance measurement, and approval are separate concerns: the phone reports observations, the server measures, and uncertain GPS gaps or provisional estimates go to review. Learned route history is bounded by road-distance checks, while an engine version is recorded for measured days so later rule changes do not silently rewrite locked records. Tracking also has to respect duty boundaries and continue through intermittent connectivity.",
     role: "Product engineering: mobile, dashboards, backend, and website",
-    proof: [{ label: "mrrider.in", url: "https://mrrider.in" }],
-    proofUpcoming: "Coming to the App Store and Google Play.",
+    proof: [{ label: "mrrider.in", url: "https://mrrider.in" },
+    {
+      label: "App Store",
+      url: "https://apps.apple.com/app/mr-rider-field-riders/id6848108824",
+    },
+    {
+      label: "Google Play",
+      url: "https://play.google.com/store/apps/details?id=in.mrrider.app",
+    },
+    ],
     icon: Bike,
     featured: true,
     featuredOrder: 3,
